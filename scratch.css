@@ -1,0 +1,110 @@
+
+/* Dance Scratch Page Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: #fbf6f4;
+    color: #574945;
+}
+
+/* Navigation */
+.navigation {
+    background-color: #ead6d4;
+    padding: 20px;
+    text-align: center;
+}
+
+.navigation h2 {
+    color: #a87578;
+    margin: 0 0 10px;
+}
+
+.navigation a {
+    color: #574945;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Main heading */
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background-color: #f4e6e3;
+}
+
+.hero h1 {
+    color: #ad7b7d;
+    font-size: 45px;
+}
+
+.hero p {
+    font-size: 19px;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    background-color: #b98d90;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+/* Content sections */
+.content-box {
+    background-color: white;
+    margin: 30px auto;
+    padding: 35px;
+    width: 88%;
+    border-radius: 18px;
+    line-height: 1.7;
+}
+
+.content-box h2 {
+    color: #ad7b7d;
+    font-size: 30px;
+}
+
+.content-box img {
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+.content-box a {
+    color: #ad7b7d;
+}
+
+/* Dance images */
+.dance-images {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dance-images img {
+    width: 280px;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Video */
+iframe {
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: #ead6d4;
+    margin-top: 50px;
+}
