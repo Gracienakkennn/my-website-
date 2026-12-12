@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dance Challenge Game</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: #fbf6f4;
+    color: #574945;
+    text-align: center;
+}
+
+header {
+    background-color: #ead6d4;
+    padding: 22px;
+}
+
+header h2 {
+    color: #a87578;
+    margin: 0;
+}
+
+header a {
+    color: #574945;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 750px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #ad7b7d;
+    font-size: 42px;
+}
+
+.subtitle {
+    font-size: 18px;
+}
+
+.game-box {
+    background: white;
+    padding: 35px;
+    margin-top: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(120, 80, 80, 0.08);
+}
+
+select {
+    padding: 12px;
+    margin: 10px;
+    border: 1px solid #d9b6b6;
+    border-radius: 10px;
+    font-family: Georgia, serif;
+    color: #574945;
+    background: #fffafa;
+}
+
+button {
+    background-color: #b98d90;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 25px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background-color: #986e72;
+}
+
+.challenge {
+    background-color: #f8eeee;
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 15px;
+    min-height: 150px;
+}
+
+#challengeText {
+    font-size: 23px;
+    color: #a87578;
+    line-height: 1.5;
+}
+
+.score {
+    font-size: 20px;
+    margin: 20px;
+    color: #a87578;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 25px;
+    background-color: #ead6d4;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>The Dance Challenge Studio</h2>
+    <a href="scratch.html">Back to The Art of Dance</a>
+</header>
+
+<div class="container">
+
+    <h1>Dance Challenge Game</h1>
+
+    <p class="subtitle">
+        Step outside your comfort zone and try something new!
+    </p>
+
+    <div class="game-box">
+
+        <h2>Choose Your Challenge</h2>
+
+        <p>Select a dance style and difficulty level.</p>
+
+        <select id="danceStyle">
+            <option value="All">All Dance Styles</option>
+            <option value="Ballet">Ballet</option>
+            <option value="Jazz">Jazz</option>
+            <option value="Hip Hop">Hip Hop</option>
+            <option value="Contemporary">Contemporary</option>
+        </select>
+
+        <select id="difficulty">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+
+        <div class="challenge">
+            <h3>Your Dance Challenge:</h3>
+            <p id="challengeText">
+                Click the button below to get your first challenge!
+            </p>
+        </div>
+
+        <button onclick="newChallenge()">
+            Generate Challenge
+        </button>
+
+        <button onclick="completeChallenge()">
+            I Completed It!
+        </button>
+
+        <p class="score">
+            Challenges Completed: <span id="score">0</span>
+        </p>
+
+        <button onclick="resetGame()">
+            Reset Score
+        </button>
+
+        <p id="message"></p>
+
+    </div>
+
+</div>
+
+<footer>
+    The Dance Challenge Studio | IS 201 Final Project
+</footer>
+
+<script>
+
+const challenges = [
+    {style: "Ballet", difficulty: "Easy", task: "Practice your five basic ballet positions."},
+    {style: "Ballet", difficulty: "Medium", task: "Complete 16 counts of turns across the floor."},
+    {style: "Ballet", difficulty: "Hard", task: "Create a short combination using turns, leaps, and balances."},
+
+    {style: "Jazz", difficulty: "Easy", task: "Practice eight counts of jazz walks and arm movements."},
+    {style: "Jazz", difficulty: "Medium", task: "Create a combination using three different kicks."},
+    {style: "Jazz", difficulty: "Hard", task: "Freestyle a 30-second jazz combination."},
+
+    {style: "Hip Hop", difficulty: "Easy", task: "Learn three new hip-hop grooves."},
+    {style: "Hip Hop", difficulty: "Medium", task: "Create a combination using isolations and levels."},
+    {style: "Hip Hop", difficulty: "Hard", task: "Freestyle to an entire song without stopping."},
+
+    {style: "Contemporary", difficulty: "Easy", task: "Practice fluid arm movements and floor work."},
+    {style: "Contemporary", difficulty: "Medium", task: "Create a combination using three different levels."},
+    {style: "Contemporary", difficulty: "Hard", task: "Choreograph a 30-second emotional dance combination."}
+];
+
+let score = 0;
+let currentChallenge = null;
+
+function newChallenge() {
+
+    const style = document.getElementById("danceStyle").value;
+    const difficulty = document.getElementById("difficulty").value;
+
+    let available = challenges.filter(function(item) {
+        return (style === "All" || item.style === style)
+        && item.difficulty === difficulty;
+    });
+
+    currentChallenge = available[
+        Math.floor(Math.random() * available.length)
+    ];
+
+    document.getElementById("challengeText").textContent =
+        currentChallenge.task;
+
+    document.getElementById("message").textContent =
+        currentChallenge.style + " | " + currentChallenge.difficulty;
+
+}
+
+function completeChallenge() {
+
+    if (currentChallenge === null) {
+        document.getElementById("message").textContent =
+            "Generate a challenge first!";
+        return;
+    }
+
+    score++;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("message").textContent =
+        "Amazing job! Keep dancing! You earned another point!";
+
+    currentChallenge = null;
+}
+
+function resetGame() {
+
+    score = 0;
+    currentChallenge = null;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("challengeText").textContent =
+        "Click the button below to get your first challenge!";
+
+    document.getElementById("message").textContent =
+        "Your score has been reset. Ready to dance?";
+}
+
+</script>
+
+</body>
+</html>
